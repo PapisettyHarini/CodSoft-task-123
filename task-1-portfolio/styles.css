@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+*{
+    padding:0;
+    margin:0;
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body{
+    font-family: "Inter", "Poppins", sans-serif;
+    background: linear-gradient(135deg, #e6e6fa 0%, #d6c7ff 100%);
+    min-height: 100vh;
+    color: #000;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+a{
+    text-decoration:none;
+    color: #000;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 500;
+}
+a:hover{
+    color: #f5e8e8;
+    transform: translateY(-2px);
+}
+.navbar{
+    display: flex;
+    align-items: center;
+    height: 80px;
+    padding: 0 100px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+.logo{
+    width: 40%;
+    font-size: 28px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #2d3748, #1a202c, #4a5568);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+.menu-bar{
+    width: 60%;
+    list-style: none;
+    display: flex;
+    justify-content: space-around;
+    gap: 2rem;
+}
+.menu-bar li{
+    font-size: 16px;
+    font-weight: 500;
+    position: relative;
+}
+.menu-bar li a {
+    color: #000;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+.menu-bar li a:hover {
+    color: #000;
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+.navbar-menu{
+    display: none;
+}
+@media(max-width:1024px){
+    .navbar{
+        display: none;
+    }
+    .navbar-menu{
+        display: flex;
+        align-items: center;
+        height: 80px;
+        padding: 0 30px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+    }
+    .hamburger{
+        background: rgba(255, 255, 255, 0.2);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        position: fixed;
+        right: 30px;
+        top: 20px;
+        border-radius: 12px;
+        padding: 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    .hamburger:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: scale(1.05);
+    }
+    .hamburger i{
+        font-size: 24px;
+        color: white;
+    }
+    .navbar-menu .logo{
+        margin-top: 0;
+        padding-left: 0;
+        font-size: 24px;
+    }
+    .navbar-menu .menu-bar{
+        display: flex;
+        flex-direction: column;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        position: fixed;
+        right: 0;
+        top: 80px;
+        padding: 20px;
+        gap: 15px;
+        margin-right: -400px;
+        border-radius: 0 0 0 20px;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+        min-width: 250px;
+    }
+    .navbar-menu .menu-bar.show{
+        margin-right: 0;
+    }
+    .navbar-menu .menu-bar li{
+        background: linear-gradient(135deg, #d16d86, #6a0d2e);
+        border-radius: 12px;
+        padding: 12px 20px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    .navbar-menu .menu-bar li:hover {
+        transform: translateX(5px);
+        box-shadow: 0 5px 15px rgba(176, 0, 58, 0.3);
+    }
+    .navbar-menu .menu-bar li a {
+        color: #000;
+        font-size: 16px;
+    }
+}
+@media(max-width:767px){
+    .navbar-menu {
+        padding: 0 20px;
+    }
+    .navbar-menu .logo{
+        font-size: 20px;
+    }
+    .hamburger {
+        right: 20px;
+        top: 15px;
+        padding: 10px;
+    }
+    .hamburger i {
+        font-size: 20px;
+    }
+}
+footer{
+    background: #777; /* grey footer */
+    color: #fff !important;
+    text-align: center;
+    padding: 16px 0;
+    margin-top: 40px;
+}
+footer p, footer a{
+    color: #fff !important;
+}

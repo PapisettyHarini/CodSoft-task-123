@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WindFly - Your Music World</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">WindFly</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#favorites">Favorites</a></li>
+            <li id="nav-premium"><a href="premium.html">Premium</a></li>
+            <li id="nav-signin"><a href="signin.html">Sign In</a></li>
+            <li id="nav-signup"><a href="signup.html" class="btn primary" style="padding:8px 12px;">Sign Up</a></li>
+            <li id="nav-profile" style="display:none;">
+                <div class="profile-chip" id="profile-chip">
+                    <span class="avatar" id="profile-avatar">U</span>
+                    <span class="name" id="profile-name">User</span>
+                    <a class="signout-link" href="signout.html" title="Sign out">Sign out</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <main>
+        <section id="home" class="hero" aria-label="Hero">
+            <h1>Discover Your Favorite Tunes</h1>
+            <p>Stream millions of songs anytime, anywhere.</p>
+            <form id="search-form" class="search-bar" role="search">
+                <input id="search-input" type="search" placeholder="Search songs, artists, albums..." aria-label="Search songs" required>
+                <select id="language-select" aria-label="Preferred language"></select>
+                <button type="submit" class="btn primary">Search</button>
+            </form>
+            <div id="search-results" class="results"></div>
+            <div class="hero-actions">
+                <button id="play-sample" class="btn primary">Play Sample</button>
+                <a href="#features" class="btn ghost">Explore Features</a>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features" aria-label="Features">
+            <h2>Why Choose WindFly</h2>
+            <div class="feature-cards">
+                <div class="card">
+                    <h3>High Quality Audio</h3>
+                    <p>Experience crystal-clear sound with lossless options.</p>
+                </div>
+                <div class="card">
+                    <h3>Personalized Playlists</h3>
+                    <p>Create playlists tailored to your taste with smart recommendations.</p>
+                </div>
+                <div class="card">
+                    <h3>Offline Mode</h3>
+                    <p>Download tracks and listen anywhere without internet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Favorites Section -->
+        <section id="favorites" class="features" aria-label="Favorites">
+            <h2>Your Favorites</h2>
+            <div id="favorites-list" class="feature-cards"></div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about" aria-label="About">
+            <div class="about-content">
+                <h2>About WindFly</h2>
+                <p>
+                    WindFly is your gateway to a universe of music. We bring artists and
+                    fans together through curated collections, high fidelity streaming, and
+                    a delightfully simple experience.
+                </p>
+                <ul class="about-list">
+                    <li>Curated by music lovers</li>
+                    <li>No distractions, just music</li>
+                    <li>Accessible on any device</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact" aria-label="Contact">
+            <h2>Get in Touch</h2>
+            <form id="contact-form" class="contact-form" novalidate>
+                <div class="field">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Your name" required>
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                </div>
+                <div class="field">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="4" placeholder="How can we help?" required></textarea>
+                </div>
+                <button type="submit" class="btn primary">Send Message</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 WindFly. All Rights Reserved.</p>
+        <div class="social-links">
+            <a href="#">Twitter</a>
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+        </div>
+    </footer>
+    <!-- Modal full-song player -->
+    <div id="player-modal" class="modal" aria-hidden="true">
+        <div class="modal-backdrop" data-close></div>
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-label="Full song player">
+            <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+            <div class="modal-body">
+                <iframe id="yt-player" title="Full song" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
